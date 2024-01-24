@@ -84,3 +84,7 @@ export const useBoundStore = create((...a) => ({
   ...createFishSlice(...a),
 }))
 ```
+# ☑️ zustand는 서버 컴포넌트? 클라이언트 컴포넌트?
+zustand는 전역 상태를 가지고 있기 때문에 클라이언트 컴포넌트이다. <br/>
+다시 말해, 상태를 가질 수 있는 건 클라이언트 컴포넌트이기 때문에 zustand는 클라이언트 컴포넌트이다.<br/>
+zustand를 쓸 때는 `use client`를 사용하자
