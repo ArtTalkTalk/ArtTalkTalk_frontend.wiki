@@ -1,12 +1,12 @@
-#### 목차
-- [1. Defining Routes](#Defining-Routes)
-- [2. Pages and Layouts](#Pages-and-Layouts)
+#### 🔍 목차
+- [1. Defining Routes](#1-Defining-Routes)
+- [2. Pages and Layouts](#2-Pages-and-Layouts)
 
 <hr/>
 
-## Defining Routes
+## 1. Defining Routes
 
-### 1. Creating Routes
+### 1) Creating Routes
 
 Next.js는 폴더를 사용하여 경로를 정의하는 파일 시스템 기반 라우터를 사용합니다.
 
@@ -20,7 +20,7 @@ Next.js는 폴더를 사용하여 경로를 정의하는 파일 시스템 기반
 
 이 예에서는 `/dashboard/analytics` URL 경로에 해당하는 `page.js` 파일이 없기 때문에 공개적으로 액세스할 수 없습니다. 이 폴더는 컴포넌트, 스타일시트, 이미지 또는 기타 배치된 파일을 저장하는 데 사용할 수 있습니다.
 
-### 2. Creating UI
+### 2) Creating UI
 
 각 경로 세그먼트에 대한 UI를 만들기 위해 특별한 파일 규칙이 사용됩니다. 가장 일반적인 것은 경로에 고유한 UI를 표시하는 페이지와 여러 경로에서 공유되는 UI를 표시하는 레이아웃입니다.
 
@@ -34,9 +34,9 @@ export default function Page() {
 
 <hr/>
 
-## Pages and Layouts
+## 2. Pages and Layouts
 
-### 1. Pages
+### 1) Pages
 
 페이지는 경로에 고유한 UI입니다. `page.js` 파일에서 컴포넌트를 내보내 페이지를 정의할 수 있습니다. 중첩 폴더를 사용하여 경로를 정의하고 `page.js` 파일을 사용하여 경로를 공개적으로 액세스할 수 있도록 합니다.
 
@@ -48,7 +48,7 @@ export default function Page() {
 - 페이지는 기본적으로 서버 컴포넌트이지만 클라이언트 컴포넌트로 설정할 수 있습니다.
 - 페이지는 데이터를 가져올 수 있습니다.
 
-### 2. Layouts
+### 2) Layouts
 
 Next.js 13의 앱 라우터에는 페이지, 공유 레이아웃 및 템플릿을 쉽게 만들 수 있는 새로운 파일 규칙이 도입되었습니다.
 
@@ -110,7 +110,7 @@ export default function Page() {
 - 루트 레이아웃에 <title> 및 <meta>와 같은 <head> 태그를 수동으로 추가해서는 안 됩니다. 대신 <head> 요소의 스트리밍 및 중복 제거와 같은 고급 요구 사항을 자동으로 처리하는 메타데이터 API를 사용해야 합니다.
 - `layout.js`이나 `page.js`파일에서 별도로 Metadata를 export하면 되고 이렇게 export된 메타태그는 현재 파일 기준으로 가장 가까운 metadata로 적용됩니다.
 
-### 3. Template
+### 3) Template
 
 템플릿은 각 하위 레이아웃 또는 페이지를 감싸고 있다는 점에서 레이아웃과 유사합니다. 경로를 가로지르며 상태를 유지하는 레이아웃과 달리 **템플릿은 탐색 시 각 하위 레이아웃에 대해 새 인스턴스를 생성합니다.** **즉, 사용자가 템플릿을 공유하는 경로 사이를 탐색할 때 컴포넌트의 새 인스턴스가 마운트되고, DOM 요소가 다시 생성되며, 상태가 보존되지 않고, 효과가 다시 동기화됩니다. (_새로고침 효과_)**
 
