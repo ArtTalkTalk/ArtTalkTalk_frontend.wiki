@@ -35,6 +35,15 @@ const { error } = useQuery(['todos', todoId], async () => {
 ```
 
 ## status
+대표적인 상태로는 아래와 같습니다.
+- isError
+- isFetching
+- isLoading
+- isError
+- isSuccess
+- isPreviousData
+
+[공식 문서를 통해 더 많이 알아보기](https://tanstack.com/query/v3/docs/react/reference/useQuery)
 
 # ☑️ 리액트 쿼리 훅
 
