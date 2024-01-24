@@ -1,1 +1,1 @@
-Welcome to the youth_frontend wiki!
+나중에 통합적으로 내용 쓰면 됩니다
