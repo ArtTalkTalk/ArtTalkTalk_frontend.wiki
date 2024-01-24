@@ -47,7 +47,7 @@ const { error } = useQuery(['todos', todoId], async () => {
 
 # ☑️ 리액트 쿼리 훅
 
-## 마운트 당시 패칭 (useQuery())
+## 마운트 당시 패칭 (`useQuery()`)
 useQuery는 컴포넌트가 마운트되면 queryFn을 자동으로 실행하여 queryKey에 데이터를 저장하고 캐싱합니다. 즉, 초기에 데이터를 받아올 때 useQuery()를 사용하면 됩니다.
 ```js
 useQuery({
@@ -73,7 +73,7 @@ if (isPending) return '로딩 중입니다...';
 if (isError) return '에러가 발생했습니다.';
 ```
 
-## 생성/수정/삭제에 의한 패칭 (useMutation())
+## 생성/수정/삭제에 의한 패칭 (`useMutation()`)
 useMutation()은 useQuery()와 달리 데이터를 생성/업데이트/삭제할 때 사용됩니다.
 그리고 추가적으로 useMutation()은 useQuery()와 달리 자동적으로 실행되지 않고 **mutate()**라는 트리거 함수를 이용해야 합니다. <br/>
 그래서 useMutation을 사용하기 위해서는 아래와 같은 과정을 가집니다.
@@ -103,3 +103,5 @@ const handleUploadPost = (newPost) => {
 ## 인피니트 스크롤 
 
 ## 옵티미스틱 업데이트
+
+## 의존 쿼리 (Dependant Query)
