@@ -48,7 +48,35 @@ const { error } = useQuery(['todos', todoId], async () => {
 # ☑️ 리액트 쿼리 훅
 
 ## 마운트 당시 패칭 (useQuery())
+useQuery는 컴포넌트가 마운트되면 queryFn을 자동으로 실행하여 queryKey에 데이터를 저장하고 캐싱합니다. 즉, 초기에 데이터를 받아올 때 useQuery()를 사용하면 됩니다.
+```js
+useQuery({
+  queryKey: ['posts', username],
+  queryFn: () => getPostsByUsername(username),
+  staleTime: 60 * 1000,
+});
+```
+
+더 나아가 useQuery()에서 상태를 불러올 수 있고 그 상태를 통하여 로딩, 에러 처리를 할 수 있습니다. 
+```js
+const {
+  data: postsData,
+  isPending,
+  isError,
+} = useQuery({
+  queryKey: postsQueryKey,
+  queryFn: postsQueryFn,
+});
+
+if (isPending) return '로딩 중입니다...';
+
+if (isError) return '에러가 발생했습니다.';
+```
 
 ## 트리거에 의한 패칭 (useMutation())
 
-## 
+## 페이지네이션
+
+## 인피니트 스크롤 
+
+## 옵티미스틱 업데이
