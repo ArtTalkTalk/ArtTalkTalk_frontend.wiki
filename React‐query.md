@@ -77,8 +77,8 @@ if (isError) return '에러가 발생했습니다.';
 useMutation()은 useQuery()와 달리 데이터를 생성/업데이트/삭제할 때 사용됩니다.
 그리고 추가적으로 useMutation()은 useQuery()와 달리 자동적으로 실행되지 않고 **mutate()**라는 트리거 함수를 이용해야 합니다. <br/>
 그래서 useMutation을 사용하기 위해서는 아래와 같은 과정을 가집니다.
-- useMutation() 선언하기 (mutationFn, onSuccess, onError, onMutate, onSettled)
-- 원하는 이벤트나 함수에 mutate 함수 달기 
+- **useMutation() 선언하기 (mutationFn, onSuccess, onError, onMutate, onSettled)**
+- **원하는 이벤트나 함수에 mutate 함수 달기 **
 
 ```js
 const uploadPostMutation = useMutation({
@@ -98,10 +98,23 @@ const handleUploadPost = (newPost) => {
 
 ```
 
-## 페이지네이션
+## 의존 쿼리 (Dependant Query)
+특정 조건에 따라 쿼리 함수를 실행하기 위해서는 의존 쿼리가 필요합니다. <br/>
+의존 쿼리를 만드는 방법은 `enable` 옵션을 사용하면 됩니다. 
+그리고 논리 부정 연산자 (`!!`)를 이용하면 쉽게 불리언 값을 얻어내서 enabled 옵션에 넣으면 됩니다. 
+
+```js
+const { data: userInfoData } = useQuery({
+  queryKey: queryKey,
+  queryFn: queryFn,
+  enabled: !!username,
+});
+
+```
+
+
+## 페이지네이션 (`Paginated Query`)
 
 ## 인피니트 스크롤 
 
 ## 옵티미스틱 업데이트
-
-## 의존 쿼리 (Dependant Query)
