@@ -1,8 +1,6 @@
 #### 목차
 - [1. Defining Routes](#Defining-Routes)
-- [2. Pages](#Pages)
-- [3. Layouts](#Layouts)
-- [4. Template](#Template)
+- [2. Pages and Layouts](#Pages-and-Layouts)
 
 <hr/>
 
@@ -36,7 +34,9 @@ export default function Page() {
 
 <hr/>
 
-## Pages
+## Pages and Layouts
+
+### 1. Pages
 
 페이지는 경로에 고유한 UI입니다. `page.js` 파일에서 컴포넌트를 내보내 페이지를 정의할 수 있습니다. 중첩 폴더를 사용하여 경로를 정의하고 `page.js` 파일을 사용하여 경로를 공개적으로 액세스할 수 있도록 합니다.
 
@@ -48,7 +48,7 @@ export default function Page() {
 - 페이지는 기본적으로 서버 컴포넌트이지만 클라이언트 컴포넌트로 설정할 수 있습니다.
 - 페이지는 데이터를 가져올 수 있습니다.
 
-## Layouts
+### 2. Layouts
 
 Next.js 13의 앱 라우터에는 페이지, 공유 레이아웃 및 템플릿을 쉽게 만들 수 있는 새로운 파일 규칙이 도입되었습니다.
 
@@ -64,9 +64,9 @@ Next.js 13의 앱 라우터에는 페이지, 공유 레이아웃 및 템플릿�
 - 레이아웃은 기본적으로 서버 컴포넌트이지만 클라이언트 컴포넌트로 설정할 수 있습니다.
 - 부모 레이아웃과 자식 레이아웃 간에 데이터를 전달할 수 없습니다. 그러나 경로에서 동일한 데이터를 두 번 이상 가져올 수 있으며, React는 성능에 영향을 주지 않고 요청을 자동으로 중복 제거합니다.
 
-### Route Layout(Required)
+#### Route Layout(Required)
 
-#### app/layout.tsx
+##### app/layout.tsx
 
 ```tsx
 export default function RootLayout({
@@ -85,7 +85,7 @@ export default function RootLayout({
 - 기본 제공 SEO 지원을 사용하여 `<head>` HTML 요소(예: `<title>` 요소)를 관리할 수 있습니다.
 - 루트 레이아웃은 기본적으로 서버 컴포넌트이며 클라이언트 컴포넌트로 설정할 수 없습니다.
 
-### Modifying `<head>`
+#### Modifying `<head>`
 
 앱 디렉토리에서 내장된 SEO 지원을 사용하여 제목 및 메타 등의 `<head>` HTML 요소를 수정할 수 있습니다.
 
@@ -110,7 +110,7 @@ export default function Page() {
 - 루트 레이아웃에 <title> 및 <meta>와 같은 <head> 태그를 수동으로 추가해서는 안 됩니다. 대신 <head> 요소의 스트리밍 및 중복 제거와 같은 고급 요구 사항을 자동으로 처리하는 메타데이터 API를 사용해야 합니다.
 - `layout.js`이나 `page.js`파일에서 별도로 Metadata를 export하면 되고 이렇게 export된 메타태그는 현재 파일 기준으로 가장 가까운 metadata로 적용됩니다.
 
-## Template
+### 3. Template
 
 템플릿은 각 하위 레이아웃 또는 페이지를 감싸고 있다는 점에서 레이아웃과 유사합니다. 경로를 가로지르며 상태를 유지하는 레이아웃과 달리 **템플릿은 탐색 시 각 하위 레이아웃에 대해 새 인스턴스를 생성합니다.** **즉, 사용자가 템플릿을 공유하는 경로 사이를 탐색할 때 컴포넌트의 새 인스턴스가 마운트되고, DOM 요소가 다시 생성되며, 상태가 보존되지 않고, 효과가 다시 동기화됩니다. (_새로고침 효과_)**
 
