@@ -1,6 +1,7 @@
 #### 🔍 목차
 - [1. Defining Routes](#1-Defining-Routes)
 - [2. Pages and Layouts](#2-Pages-and-Layouts)
+- [3. Linking and Navigating](#3-Linking-and-Navigating)
 
 <hr/>
 
@@ -127,3 +128,226 @@ export default function Template({ children }: { children: React.ReactNode }) {
 ```
 
 <hr />
+
+## 3. Linking and Navigating
+
+### 1) `<Link>` Component
+
+`<Link>`는 HTML `<a>` 태그를 확장하여 경로 간 프리페칭 및 클라이언트 측 탐색을 제공하는 기본 제공 컴포넌트입니다. Next.js에서 경로 간을 탐색하는 기본적이고 권장되는 방법입니다.
+
+https://nextjs.org/docs/app/api-reference/components/link
+
+![image](https://github.com/final-project-temporaryName/youth_frontend/assets/122101706/3d4758e3-6ea1-4465-a8be-05ead35923f1)
+
+
+- prefetch
+기본값은 true입니다. true인 경우 다음/링크는 백그라운드에서 페이지(href로 표시됨)를 미리 가져옵니다. 이는 클라이언트 측 탐색의 성능을 개선하는 데 유용합니다. 뷰포트의 모든 <링크 />(초기 또는 스크롤을 통해)가 미리 로드됩니다.
+
+1. **Linking to Dynamic Segments**
+
+```tsx
+import Link from 'next/link'
+ 
+export default function PostList({ posts }) {
+  return (
+    <ul>
+      {posts.map((post) => (
+        <li key={post.id}>
+          <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+```
+
+2. **Checking Active Links**
+
+`usePathname()`을 사용하여 링크가 활성화되어 있는지 확인할 수 있습니다.
+
+https://nextjs.org/docs/app/api-reference/functions/use-pathname
+
+```tsx
+'use client'
+ 
+import { usePathname } from 'next/navigation'
+import Link from 'next/link'
+ 
+export function Links() {
+  const pathname = usePathname()
+ 
+  return (
+    <nav>
+      <ul>
+        <li>
+          <Link className={`link ${pathname === '/' ? 'active' : ''}`} href="/">
+            Home
+          </Link>
+        </li>
+        <li>
+          <Link
+            className={`link ${pathname === '/about' ? 'active' : ''}`}
+            href="/about"
+          >
+            About
+          </Link>
+        </li>
+      </ul>
+    </nav>
+  )
+}
+```
+
+3. **Scrolling to an `id`**
+
+Next.js 앱 라우터의 기본 동작은 새 경로의 상단으로 스크롤하거나 뒤로 및 앞으로 탐색할 때 스크롤 위치를 유지하는 것입니다.
+
+탐색에서 특정 `id`로 스크롤하려면 URL에 `#`해시 링크를 추가하거나 `href` 프로퍼티에 해시 링크를 전달하면 됩니다. 이는 `<Link>`가 `<a>` 요소에 렌더링되므로 가능합니다.
+
+```tsx
+<Link href="/dashboard#settings">Settings</Link>
+ 
+// Output
+<a href="/dashboard#settings">Settings</a>
+```
+
+### 2) `useRouter()` Hook
+
+`useRouter()` 훅을 사용하면 클라이언트 컴포넌트에서 프로그래밍 방식으로 경로를 변경할 수 있습니다. 서버 컴포넌트의 경우, 대신 `redirect()`를 사용하면 됩니다.
+
+https://nextjs.org/docs/app/api-reference/functions/redirect
+
+```tsx
+'use client'
+ 
+import { useRouter } from 'next/navigation'
+ 
+export default function Page() {
+  const router = useRouter()
+ 
+  return (
+    <button type="button" onClick={() => router.push('/dashboard')}>
+      Dashboard
+    </button>
+  )
+}
+```
+
+- `useRouter()`를 굳이 쓸 필요가 없다면 `<Link>`컴포넌트를 사용하여 경로를 탐색하세요.
+
+### 3) Using the native History API
+
+Next.js를 사용하면 기본 `window.history.pushState` 및 `window.history.replaceState` 메서드를 사용하여 페이지를 다시 로드하지 않고도 브라우저의 기록 스택을 업데이트할 수 있습니다.
+
+`window.history.pushState`
+
+이를 사용하여 브라우저의 기록 스택에 새 항목을 추가할 수 있습니다. 사용자는 이전 상태로 돌아갈 수 있습니다. 예를 들어 제품 목록을 정렬할 수 있습니다:
+
+```tsx
+'use client'
+ 
+import { useSearchParams } from 'next/navigation'
+ 
+export default function SortProducts() {
+  const searchParams = useSearchParams()
+ 
+  function updateSorting(sortOrder: string) {
+    const params = new URLSearchParams(searchParams.toString())
+    params.set('sort', sortOrder)
+    window.history.pushState(null, '', `?${params.toString()}`)
+  }
+ 
+  return (
+    <>
+      <button onClick={() => updateSorting('asc')}>Sort Ascending</button>
+      <button onClick={() => updateSorting('desc')}>Sort Descending</button>
+    </>
+  )
+}
+```
+
+`window.hisotry.replaceState`
+
+브라우저의 기록 스택에서 현재 항목을 바꾸려면 이 기능을 사용합니다. 사용자는 이전 상태로 돌아갈 수 없습니다. 예를 들어 애플리케이션의 로캘을 전환할 수 있습니다
+
+```tsx
+'use client'
+ 
+import { usePathname } from 'next/navigation'
+ 
+export function LocaleSwitcher() {
+  const pathname = usePathname()
+ 
+  function switchLocale(locale: string) {
+    // e.g. '/en/about' or '/fr/contact'
+    const newPath = `/${locale}${pathname}`
+    window.history.replaceState(null, '', newPath)
+  }
+ 
+  return (
+    <>
+      <button onClick={() => switchLocale('en')}>English</button>
+      <button onClick={() => switchLocale('fr')}>French</button>
+    </>
+  )
+}
+```
+
+### 4) How Routing and Navigation Works
+
+앱 라우터는 라우팅과 탐색에 하이브리드 방식을 사용합니다. 서버에서는 애플리케이션 코드가 경로 세그먼트별로 자동으로 code-split됩니다. 그리고 클라이언트에서는 Next.js가 경로 세그먼트를 프리페치하고 캐싱합니다. 즉, 사용자가 새 경로로 이동할 때 브라우저가 페이지를 새로고침하지 않고 변경되는 경로 세그먼트만 다시 렌더링하여 탐색 환경과 성능을 개선합니다.
+
+1. **Code Splitting**
+
+코드 분할을 사용하면 애플리케이션 코드를 더 작은 번들로 분할하여 브라우저에서 다운로드하고 실행할 수 있습니다. 이렇게 하면 각 요청에 대해 전송되는 데이터의 양과 실행 시간이 줄어들어 성능이 향상됩니다.
+
+**서버 컴포넌트를 사용하면 애플리케이션 코드를 경로 세그먼트별로 자동으로 코드 분할할 수 있습니다. 즉, 현재 경로에 필요한 코드만 내비게이션에 로드됩니다.**
+
+2. **Prefetching**
+
+프리페칭은 사용자가 경로를 방문하기 전에 백그라운드에서 경로를 미리 로드하는 방법입니다.
+
+Next.js에서 경로를 프리페칭하는 방법에는 두 가지가 있습니다:
+
+- `<Link>` 컴포넌트: 경로가 사용자의 뷰포트에 표시될 때 자동으로 프리페칭됩니다. 프리페칭은 페이지가 처음 로드될 때 또는 스크롤을 통해 페이지가 시야에 들어올 때 발생합니다.
+- `router.prefetch()`: `useRouter` 훅은 프로그래밍 방식으로 경로를 프리페치하는 데 사용할 수 있습니다.
+
+정적 경로와 동적 경로의 경우 `<Link>`의 프리페칭 동작이 다릅니다:
+
+- `Static Routes`: 프리페치 기본값은 `true`입니다. 전체 경로가 프리페치되고 캐시됩니다.
+- `Dynamic Routes`: 프리페치 기본값은 automatic입니다. 렌더링된 컴포넌트의 '트리' 아래에서 첫 번째 `loading.js` 파일까지 공유 레이아웃만 30초 동안 프리페치 및 캐시됩니다. 이렇게 하면 전체 동적 경로를 불러오는 데 드는 비용이 줄어들고, 사용자에게 더 나은 시각적 피드백을 제공하기 위해 즉각적인 로딩 상태를 표시할 수 있습니다.
+
+3. **Caching**
+
+Next.js에는 라우터 캐시라는 **인메모리 클라이언트 측 캐시**가 있습니다. 사용자가 앱을 탐색할 때 미리 가져온 경로 세그먼트와 방문한 경로의 React Server Component(RSC) 페이로드가 캐시에 저장됩니다.
+
+즉, 탐색 시 서버에 새로운 요청을 하는 대신 캐시를 최대한 재사용하여 전송되는 요청과 데이터의 수를 줄여 성능을 개선합니다.
+
+라우터 캐시의 작동 방식과 구성 방법에 대해 자세히 알아보세요.
+
+https://nextjs.org/docs/app/building-your-application/data-fetching/fetching-caching-and-revalidating#caching-data
+
+4. **Partial Rendering**
+
+부분 렌더링은 내비게이션에서 변경된 경로 구간만 클라이언트에서 다시 렌더링되고 공유 구간은 그대로 유지되는 것을 의미합니다.
+
+예를 들어, 두 개의 형제 경로인 `/dashboard/settings`와 `/dashboard/analytics` 사이를 탐색하는 경우 `settings` 및 `analytics` 페이지가 렌더링되고 공유 `dashboard` layout은 유지됩니다.
+
+![image](https://github.com/final-project-temporaryName/youth_frontend/assets/122101706/eb42f581-816f-4087-a34e-2e06d70478d1)
+
+
+부분 렌더링이 없으면 탐색할 때마다 클라이언트에서 전체 페이지가 다시 렌더링됩니다. 변경되는 부분만 렌더링하면 전송되는 데이터의 양과 실행 시간이 줄어들어 성능이 향상됩니다.
+
+5. **Soft Navigation**
+
+브라우저는 페이지 사이를 이동할 때 'hard navigation'을 수행합니다. Next.js 앱 라우터는 페이지 간 "soft navigation"을 활성화하여 변경된 경로 세그먼트만 다시 렌더링(부분 렌더링)하도록 합니다. 이를 통해 탐색 중에 클라이언트 React 상태를 유지할 수 있습니다.
+
+6. **Back and Forward Naviagtion**
+
+기본적으로 Next.js는 뒤로 및 앞으로 탐색을 위한 스크롤 위치를 유지하고 라우터 캐시에서 경로 세그먼트를 재사용합니다.
+
+7. **Routing between `pages/` and `app/`**
+
+`pages/`에서 `app/`으로 점진적으로 마이그레이션할 때 Next.js 라우터는 두 페이지 사이의 hard navigation을 자동으로 처리합니다. `pages/`에서 `app/`으로의 전환을 감지하기 위해 앱 경로의 확률적 검사를 활용하는 클라이언트 라우터 필터가 있는데, 이 필터는 때때로 가긍정적 판단(false positives)을 발생시킬 수 있습니다. 기본적으로 가긍정적 판단 가능성을 0.01%로 설정하기 때문에 이러한 경우는 매우 드물게 발생합니다. 이 가능성은 next.config.js의 `experimental.clientRouterFilterAllowedRate` 옵션을 통해 사용자 지정할 수 있습니다. 가긍정적 판단률(false positive rate)을 낮추면 클라이언트 번들에서 생성되는 필터의 크기가 커진다는 점에 유의하세요.
+
+또는 이 처리를 완전히 비활성화하고 `pages/`와 `app/` 간의 라우팅을 수동으로 관리하려면 next.config.js에서 `experimental.clientRouterFilter`를 false로 설정하면 됩니다. 이 기능이 비활성화되면 앱 경로와 겹치는 페이지의 모든 동적 경로는 기본적으로 제대로 탐색되지 않습니다.
