@@ -132,6 +132,12 @@ export default function Page() {
 }
 ```
 
+## ☑️ 더 많은 훅 알아보기
+
+- **usePathname() **: 현재 url 출력
+- **useSearchParams()** : 쿼리스트링 출력
+- **useParams()** : 유저가 입력한 동적 라우트 출력
+
 ---
 ###### 참고 링크
 - [[Next.js] next/router 사용하기 (공식문서 내용 정리)](https://im-designloper.tistory.com/102)
