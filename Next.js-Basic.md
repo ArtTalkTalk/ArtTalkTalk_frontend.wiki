@@ -134,7 +134,7 @@ export default function Page() {
 
 ## ☑️ 더 많은 훅 알아보기
 
-- **usePathname() **: 현재 url 출력
+- **usePathname()** : 현재 url 출력
 - **useSearchParams()** : 쿼리스트링 출력
 - **useParams()** : 유저가 입력한 동적 라우트 출력
 
