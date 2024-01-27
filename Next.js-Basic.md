@@ -138,6 +138,50 @@ export default function Page() {
 - **useSearchParams()** : 쿼리스트링 출력
 - **useParams()** : 유저가 입력한 동적 라우트 출력
 
+```ts
+'use client'
+ 
+import { usePathname } from 'next/navigation'
+ 
+export default function ExampleClientComponent() {
+  const pathname = usePathname()
+  return <p>Current pathname: {pathname}</p>
+}
+```
+
+```ts
+'use client'
+ 
+import { useSearchParams } from 'next/navigation'
+ 
+export default function SearchBar() {
+  const searchParams = useSearchParams()
+ 
+  const search = searchParams.get('search')
+ 
+  // URL -> `/dashboard?search=my-project`
+  // `search` -> 'my-project'
+  return <>Search: {search}</>
+}
+```
+
+```ts
+'use client'
+ 
+import { useParams } from 'next/navigation'
+ 
+export default function ExampleClientComponent() {
+  const params = useParams<{ tag: string; item: string }>()
+ 
+  // Route -> /shop/[tag]/[item]
+  // URL -> /shop/shoes/nike-air-max-97
+  // `params` -> { tag: 'shoes', item: 'nike-air-max-97' }
+  console.log(params)
+ 
+  return <></>
+}
+```
+
 ---
 ###### 참고 링크
 - [[Next.js] next/router 사용하기 (공식문서 내용 정리)](https://im-designloper.tistory.com/102)
