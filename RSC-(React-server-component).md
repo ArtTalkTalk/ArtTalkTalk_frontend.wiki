@@ -59,3 +59,6 @@
 아래 링크를 통해 더 살펴볼 수 있다.
 
 [SSR 환경에서 Suspense 도입 시 발생할 수 있는 문제와 해결 방법](https://velog.io/@chchaeun/Skeleton-UI%EB%A1%9C-%EC%82%AC%EC%9A%A9%EC%9E%90-%EA%B2%BD%ED%97%98-%EA%B0%9C%EC%84%A0%ED%95%98%EA%B8%B0-with-Suspense)
+
+###### 작성자
+> 송민혁, 이선주
