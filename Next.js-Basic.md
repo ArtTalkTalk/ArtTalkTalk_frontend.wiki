@@ -186,3 +186,6 @@ export default function ExampleClientComponent() {
 ###### 참고 링크
 - [[Next.js] next/router 사용하기 (공식문서 내용 정리)](https://im-designloper.tistory.com/102)
 - [Next 공식 문서 (useRouter)](https://nextjs.org/docs/pages/api-reference/functions/use-router#router-object)
+
+###### 작성자
+> 송민혁
