@@ -118,3 +118,6 @@ const { data: userInfoData } = useQuery({
 ## 인피니트 스크롤 
 
 ## 옵티미스틱 업데이트
+
+###### 작성자
+> 송민혁
